@@ -23,7 +23,6 @@ ENV/
 
 # Streamlit
 .streamlit/secrets.toml
-.streamlit/
 
 # ChromaDB / vector store
 chroma_db/
