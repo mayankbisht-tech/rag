@@ -4,12 +4,12 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).parent / ".env")
 
-os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
-os.environ["GOOGLE_API_KEY"] = os.getenv("GOOGLE_API_KEY")
-os.environ["TAVILY_API_KEY"] = os.getenv("TAVILY_API_KEY")
-os.environ["EXCHANGE_API_KEY"] = os.getenv("EXCHANGE_API_KEY")
-os.environ["EXCHANGE_SECRET"] = os.getenv("EXCHANGE_SECRET")
-os.environ["LANGSMITH_API_KEY"] = os.getenv("LANGSMITH_API_KEY")
+# Only set if value exists — avoids crashing on missing keys
+for key in ["GROQ_API_KEY", "GOOGLE_API_KEY", "TAVILY_API_KEY",
+            "EXCHANGE_API_KEY", "EXCHANGE_SECRET", "LANGSMITH_API_KEY"]:
+    val = os.getenv(key)
+    if val:
+        os.environ[key] = val
 os.environ["LANGCHAIN_TRACING_V2"] = "true"
 os.environ["LANGCHAIN_PROJECT"] = "arbitrage-bot"
 
