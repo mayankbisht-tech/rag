@@ -1,0 +1,62 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Streamlit
+.streamlit/secrets.toml
+.streamlit/
+
+# ChromaDB / vector store
+chroma_db/
+data/
+*.sqlite3
+*.bin
+
+# Knowledge base uploads (keep the folder and PDFs, ignore only non-doc files)
+knowledge_base/*
+!knowledge_base/.gitkeep
+!knowledge_base/*.pdf
+!knowledge_base/*.txt
+!knowledge_base/*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Logs
+*.log
+logs/
+
+# Misc
+*.tmp
+*.bak
